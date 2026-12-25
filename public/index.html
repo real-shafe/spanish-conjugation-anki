@@ -66,7 +66,7 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(36px, 6vw, 
 .anki .form-info { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
 .anki .sentence { line-height: 1.5; }
 .anki .cloze { color: var(--cloze); font-weight: 700; }
-.anki .gap { color: var(--cloze); font-weight: 600; white-space: nowrap; }
+.anki .gap { color: var(--cloze); font-weight: 600; }
 .anki .extra { text-align: left; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 14px; color: var(--muted); }
 .anki .extra strong { color: var(--ink); font-weight: 600; }
 .reg-regular { color: var(--regular); font-weight: 600; }
@@ -235,7 +235,7 @@ function hint(c) {
 function cardHTML(c, back, compact) {
   const p = PERSON[c.person];
   const before = esc(c.sentence.slice(0, c.start)), after = esc(c.sentence.slice(c.end));
-  const mid = back ? `<span class="cloze">${esc(c.sentence.slice(c.start, c.end))}</span>` : `<span class="gap">[${esc(hint(c))}]</span>`;
+  const mid = back ? `<span class="cloze">${esc(c.sentence.slice(c.start, c.end))}</span>` : `<span class="gap">[${esc(hint(c)).replaceAll('...', '...<wbr>')}]</span>`;
   const head = compact
     ? `<div class="card-top"><span class="verb-header">${esc(c.verb)}</span><span class="meta">${p ? esc(p) + '<br>' : ''}${esc(FORM_NAME[c.form])}</span></div>`
     : `<div class="verb-header">${esc(c.verb)}</div>${p ? `<div class="person-info">${esc(p)}</div>` : ''}<div class="form-info">${esc(formLabel(c.form))}</div>`;
